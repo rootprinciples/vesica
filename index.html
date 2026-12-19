@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Vesica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0c0f;--ink:#f2efea;--dim:#8a8494;--acc:#a98bff;--acc2:#c9a45c;--forest:#1f3d34}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+body{background:radial-gradient(ellipse at 20% -10%,rgba(31,61,52,.55),transparent 60%),radial-gradient(ellipse at 110% 10%,rgba(201,164,92,.12),transparent 50%),var(--bg);min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:28px 22px 80px}
+.brand{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--acc2)}
+#gate{min-height:80vh;display:flex;flex-direction:column;justify-content:center;gap:18px}
+#gate h1{font-size:40px;line-height:1.05;margin:0;font-weight:800}#gate h1 span{color:var(--acc)}
+#gate p{color:var(--dim);margin:0;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:200px;background:#17151b;border:1px solid #2e2a33;color:var(--ink);border-radius:999px;padding:14px 20px;font:600 16px Figtree,sans-serif;-webkit-user-select:text;user-select:text}
+input:focus{outline:none;border-color:var(--acc)}
+button{background:var(--acc);color:#0d0c0f;border:0;border-radius:999px;padding:14px 26px;font:800 15px Figtree,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus{outline:none}button:focus-visible{box-shadow:0 0 0 3px var(--acc2)}
+.err{color:#ff8a6a;min-height:20px;font-size:14px}
+#lib{display:none}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px;position:sticky;top:0;background:linear-gradient(var(--bg) 80%,transparent);padding:10px 0;z-index:2}
+.tab{background:#1b1920;color:var(--ink);font-weight:600;padding:10px 16px;font-size:14px;border:1px solid #2e2a33}
+.tab.on{background:var(--acc);color:#0d0c0f;border-color:var(--acc)}
+.kind{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;padding:4px 10px;border-radius:999px;border:1px solid var(--acc2);color:var(--acc2);margin-top:22px}
+article h1{font-size:34px;line-height:1.1;margin:14px 0 10px;font-weight:800}
+article h2{font-size:20px;margin:34px 0 8px;color:var(--acc);font-weight:800}
+article p{font-size:17px;line-height:1.65;margin:0 0 14px;color:#e6e2dc}
+.cr{color:var(--dim)!important;font-size:13px!important;margin-top:40px!important}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.05;font-weight:800;font-size:22px;color:var(--ink);display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-24deg) scale(1.4)}
+.who{color:var(--dim);font-size:13px}
+@media print{body{display:none}}
+</style></head><body><div class="wrap">
+<div class="brand">Vesica</div>
+<div id="gate"><svg width="132" height="84" viewBox="0 0 132 84" aria-hidden="true" style="display:block;margin-bottom:6px"><defs><clipPath id="vl"><circle cx="46" cy="42" r="38"/></clipPath></defs><circle cx="46" cy="42" r="38" fill="none" stroke="var(--acc2)" stroke-width="2"/><circle cx="86" cy="42" r="38" fill="none" stroke="var(--acc2)" stroke-width="2"/><circle cx="86" cy="42" r="38" fill="var(--acc)" fill-opacity=".85" clip-path="url(#vl)"/><circle cx="46" cy="42" r="2.2" fill="var(--acc2)"/><circle cx="86" cy="42" r="2.2" fill="var(--acc2)"/></svg><h1>Vesica<br><span>Shared in confidence.</span></h1><p>Enter the code you were given to open your documents.</p>
+<div class="row"><input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="your code"><button id="go">Open</button></div><div class="err" id="err"></div></div>
+<div id="lib"><div class="who" id="who"></div><div class="tabs" id="tabs"></div><article id="doc"></article></div>
+<p class="who" style="margin-top:30px">© Midbar Nisim Dahan 2026. All rights reserved. Confidential.</p></div>
+<div class="wm" id="wm"></div>
+<script>
+const V={"docs": {"ves-pre": {"t": "Vesica: every record an original", "k": "PREVIEW", "n": "+WeclAsVFNLYw1Ew", "c": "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"}}, "grants": [{"s": "eRVwUSbnSTMlOjB5uJJnDA==", "n": "9vSm6XAfoD/V1+p3", "c": "0cyoft5QvXWXh99kiRIPLd82ZkvmjOr3f+R7PeM5OEIZS5s/CiHUpeVgXGP58WtNnDW00Y/YHDkX9zb7PUvS/m6mKCI+95ZjZB5efXrBKNCXA1GvGGIxw2Dj+QgKKZ3jmbxeBLRAV3tMxjb4MA=="}, {"s": "jBfcua8w5bMaYN4Nx+16Fw==", "n": "v+2CPGXVbMwDLs2t", "c": "GWuLkd2I6EoLbGz4AsAMHvjIlrlAchE0I6RSu7ucqljJlXmnk8xKb53DUPPiqYSWV8j92vfC3cdkJ1fkqxKmGAMRidL5zWehGzYIRauHeJCWZA4NMjxJv967U8a7LaziVIGa79nPjoAZgpNuIJQ="}]};
+const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function tryCode(code){for(const g of V.grants){try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(g.s),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(g.n)},k,d64(g.c));return JSON.parse(new TextDecoder().decode(pt))}catch(e){}}return null}
+async function openDoc(id,key){const d=V.docs[id];const k=await crypto.subtle.importKey('raw',d64(key),'AES-GCM',false,['decrypt']);
+const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(d.n)},k,d64(d.c));return new TextDecoder().decode(pt)}
+async function go(){const c=document.getElementById('code').value.trim().toLowerCase();const err=document.getElementById('err');err.textContent='Opening…';
+const g=await tryCode(c);if(!g){err.textContent='That code does not open anything here.';return}
+document.getElementById('gate').style.display='none';document.getElementById('lib').style.display='block';
+document.getElementById('who').textContent=g.label+' · '+new Date().toISOString().slice(0,10);
+document.getElementById('wm').innerHTML=Array(40).fill('<span>'+g.label.replace(/</g,'')+'</span>').join('');
+const tabs=document.getElementById('tabs');const ids=Object.keys(g.keys);
+async function show(id){for(const b of tabs.children)b.classList.toggle('on',b.dataset.id===id);
+document.getElementById('doc').innerHTML='<span class="kind">'+V.docs[id].k+'</span>'+await openDoc(id,g.keys[id]);window.scrollTo(0,0)}
+for(const id of ids){const b=document.createElement('button');b.className='tab';b.dataset.id=id;b.textContent=V.docs[id].t;b.onclick=()=>show(id);tabs.appendChild(b)}
+if(ids.length<2)tabs.style.display='none';show(ids[0])}
+document.getElementById('go').onclick=go;document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('copy',e=>e.preventDefault());
+</script></body></html>
